@@ -7,7 +7,7 @@
  *   1. OpenRouter (nvidia/nemotron-3.5-lightning:free) — primary, gratuito
  *   2. Groq (openai/gpt-oss-120b) — fast fallback
  *   3. Cerebras (gpt-oss-120b) — fast fallback
- *   4. Ollama local (qwen2.5:7b) — last resort
+ *   4. Ollama local (gemma4:12b) — last resort
  *
  * 2026-08-24: los tres peldanos de nube pedian modelos ya retirados por sus proveedores
  * (gpt-oss:free de OpenRouter, llama-3.3 de Groq, llama3.3-70b de Cerebras). Comprobado
@@ -43,7 +43,7 @@ const PROGRESS_FILE = process.env.ENRICH_PROGRESS_FILE || path.join(__dirname, '
 // ─── Config ──────────────────────────────────────────────────────────────────
 const OLLAMA_HOST    = process.env.OLLAMA_HOST || 'http://localhost:11434'
 const OLLAMA_URL     = `${OLLAMA_HOST}/api/generate`
-const OLLAMA_MODEL   = 'qwen2.5:7b'
+const OLLAMA_MODEL   = 'gemma4:12b'
 const BATCH_SIZE     = 1            // stations per concurrent slot (keep 1 for reliability)
 const CONCURRENCY    = parseInt(process.env.CONCURRENCY || '3', 10)  // parallel slots = keys in flight simultaneously
 const SPARSE_THRESHOLD = 150        // chars; below this = sparse
